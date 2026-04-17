@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Contract vs Permanent</title>
+<style>
+  :root { --navy:#1B2A4A; --orange:#F59E0B; --soft:#E8F0FE; --light:#F5F7FB; --ink:#0F172A; --muted:#64748B; --line:#E2E8F0; --green:#047857; --red:#DC2626; --perm:#2563EB; --cont:#D97706; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { -webkit-text-size-adjust:100%; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--light); color:var(--ink); font-size:16px; line-height:1.5; -webkit-font-smoothing:antialiased; }
+  header { background:var(--navy); color:white; padding:20px; text-align:center; }
+  header h1 { font-size:20px; }
+  header .sub { color:var(--orange); font-size:13px; font-weight:600; margin-top:2px; }
+  .wrap { max-width:500px; margin:0 auto; padding:16px; }
+  .card { background:white; border-radius:12px; padding:20px; margin-bottom:16px; border:1px solid var(--line); }
+  .card h2 { font-size:12px; text-transform:uppercase; letter-spacing:1.5px; color:var(--navy); margin-bottom:14px; padding-bottom:8px; border-bottom:2px solid var(--soft); }
+  .card h2 .tag { font-size:10px; padding:2px 8px; border-radius:4px; margin-left:6px; vertical-align:middle; font-weight:700; }
+  .tag-perm { background:#DBEAFE; color:var(--perm); }
+  .tag-cont { background:#FEF3C7; color:var(--cont); }
+  label { display:block; font-size:13px; color:var(--muted); margin-bottom:4px; font-weight:500; }
+  .field { margin-bottom:14px; }
+  .field:last-child { margin-bottom:0; }
+  input[type="number"] { width:100%; padding:12px 14px; border:2px solid var(--line); border-radius:10px; font-family:inherit; font-size:17px; font-weight:600; color:var(--navy); background:white; outline:none; -webkit-appearance:none; }
+  input:focus { border-color:var(--orange); box-shadow:0 0 0 3px rgba(245,158,11,0.15); }
+  select { width:100%; padding:12px 14px; border:2px solid var(--line); border-radius:10px; font-family:inherit; font-size:15px; font-weight:600; color:var(--navy); background:white; -webkit-appearance:none; appearance:none; outline:none; }
+  .row { display:flex; justify-content:space-between; align-items:center; padding:9px 0; border-bottom:1px solid #F1F5F9; font-size:14px; }
+  .row:last-child { border-bottom:none; }
+  .row .lbl { color:#475569; flex:1; }
+  .row .val { font-weight:700; font-variant-numeric:tabular-nums; min-width:90px; text-align:right; }
+  .row.big { padding:12px 0; }
+  .row.big .lbl { font-weight:600; color:var(--navy); font-size:15px; }
+  .row.big .val { font-size:17px; }
+  .perm-val { color:var(--perm); }
+  .cont-val { color:var(--cont); }
+  .green { color:var(--green); }
+  .red { color:var(--red); }
+  .vs-box { display:flex; gap:12px; margin-bottom:16px; }
+  .vs-card { flex:1; border-radius:12px; padding:16px; text-align:center; }
+  .vs-perm { background:#EFF6FF; border:2px solid #BFDBFE; }
+  .vs-cont { background:#FFFBEB; border:2px solid #FDE68A; }
+  .vs-card .lbl { font-size:11px; text-transform:uppercase; letter-spacing:1px; font-weight:600; }
+  .vs-perm .lbl { color:var(--perm); }
+  .vs-cont .lbl { color:var(--cont); }
+  .vs-card .big { font-size:26px; font-weight:800; margin:6px 0 2px; }
+  .vs-perm .big { color:var(--perm); }
+  .vs-cont .big { color:var(--cont); }
+  .vs-card .sub { font-size:11px; color:var(--muted); }
+  .winner { background:var(--navy); border-radius:12px; padding:16px; text-align:center; margin-bottom:16px; color:white; }
+  .winner .lbl { font-size:11px; text-transform:uppercase; letter-spacing:1px; color:rgba(255,255,255,0.6); }
+  .winner .big { font-size:20px; font-weight:800; margin-top:4px; }
+  .winner .sub { font-size:13px; color:var(--orange); margin-top:4px; font-weight:600; }
+  .note { margin-top:12px; padding:10px 12px; background:#FEF3C7; border-radius:8px; font-size:11px; color:#78350F; line-height:1.5; }
+  .bar-compare { display:flex; height:10px; border-radius:5px; overflow:hidden; margin:12px 0 4px; }
+  .bar-perm { background:var(--perm); }
+  .bar-cont { background:var(--cont); }
+  .bar-labels { display:flex; justify-content:space-between; font-size:11px; color:var(--muted); }
+  footer { text-align:center; padding:16px; color:var(--muted); font-size:10px; font-style:italic; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Contract vs Permanent</h1>
+  <div class="sub">Which offer is actually worth more? Australia 2025-26</div>
+</header>
+
+<div class="wrap">
+
+  <div class="card">
+    <h2>Permanent Offer <span class="tag tag-perm">Employee</span></h2>
+    <div class="field">
+      <label>Annual salary (base, before tax)</label>
+      <input type="number" id="p_salary" value="110000" inputmode="numeric">
+    </div>
+    <div class="field">
+      <label>Employer super rate (%)</label>
+      <input type="number" id="p_super" value="12" step="0.5" inputmode="decimal">
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Contract Offer <span class="tag tag-cont">ABN</span></h2>
+    <div class="field">
+      <label>Daily rate (ex GST)</label>
+      <input type="number" id="c_rate" value="750" inputmode="numeric">
+    </div>
+    <div class="field">
+      <label>Working days per year</label>
+      <input type="number" id="c_days" value="230" inputmode="numeric">
+    </div>
+    <div class="field">
+      <label>GST registered?</label>
+      <select id="c_gst">
+        <option value="1" selected>Yes (over $75k turnover)</option>
+        <option value="0">No</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Own super contribution (%)</label>
+      <input type="number" id="c_super" value="12" step="0.5" inputmode="decimal">
+    </div>
+    <div class="field">
+      <label>Insurance (PI + PL, annual)</label>
+      <input type="number" id="c_insurance" value="2500" inputmode="numeric">
+    </div>
+    <div class="field">
+      <label>Accountant / bookkeeping (annual)</label>
+      <input type="number" id="c_accountant" value="2000" inputmode="numeric">
+    </div>
+  </div>
+
+  <div class="vs-box">
+    <div class="vs-card vs-perm">
+      <div class="lbl">Permanent</div>
+      <div class="big" id="v_perm"></div>
+      <div class="sub" id="v_perm_fn"></div>
+    </div>
+    <div class="vs-card vs-cont">
+      <div class="lbl">Contract</div>
+      <div class="big" id="v_cont"></div>
+      <div class="sub" id="v_cont_fn"></div>
+    </div>
+  </div>
+
+  <div class="winner" id="winner_box">
+    <div class="lbl">Better deal</div>
+    <div class="big" id="winner_text"></div>
+    <div class="sub" id="winner_diff"></div>
+  </div>
+
+  <div class="card">
+    <h2>Permanent Breakdown <span class="tag tag-perm">Employee</span></h2>
+    <div class="row big"><span class="lbl">Base salary</span><span class="val perm-val" id="p_base"></span></div>
+    <div class="row"><span class="lbl">Employer super (on top)</span><span class="val" id="p_superAmt"></span></div>
+    <div class="row"><span class="lbl">Total package</span><span class="val" id="p_package"></span></div>
+    <div class="row"><span class="lbl">Income tax</span><span class="val" id="p_tax"></span></div>
+    <div class="row"><span class="lbl">Medicare levy</span><span class="val" id="p_medi"></span></div>
+    <div class="row big green"><span class="lbl">Take-home pay</span><span class="val" id="p_takehome"></span></div>
+    <div class="row"><span class="lbl">+ Annual leave (4 weeks)</span><span class="val green" id="p_al"></span></div>
+    <div class="row"><span class="lbl">+ Personal leave (10 days)</span><span class="val green" id="p_sl"></span></div>
+    <div class="row"><span class="lbl">+ Public holidays (11 days)</span><span class="val green" id="p_ph"></span></div>
+    <div class="row"><span class="lbl">Total paid days off</span><span class="val green" id="p_daysoff"></span></div>
+    <div class="row big"><span class="lbl">Effective daily rate</span><span class="val perm-val" id="p_effrate"></span></div>
+  </div>
+
+  <div class="card">
+    <h2>Contract Breakdown <span class="tag tag-cont">ABN</span></h2>
+    <div class="row big"><span class="lbl">Gross revenue (ex GST)</span><span class="val cont-val" id="c_gross"></span></div>
+    <div class="row"><span class="lbl">GST collected</span><span class="val" id="c_gstAmt"></span></div>
+    <div class="row"><span class="lbl">Total invoiced (inc GST)</span><span class="val" id="c_invoiced"></span></div>
+    <div class="row"><span class="lbl">Own super contribution</span><span class="val" id="c_superAmt"></span></div>
+    <div class="row"><span class="lbl">Insurance</span><span class="val" id="c_insAmt"></span></div>
+    <div class="row"><span class="lbl">Accountant</span><span class="val" id="c_accAmt"></span></div>
+    <div class="row"><span class="lbl">Taxable income</span><span class="val" id="c_taxable"></span></div>
+    <div class="row"><span class="lbl">Income tax</span><span class="val" id="c_tax"></span></div>
+    <div class="row"><span class="lbl">Medicare levy</span><span class="val" id="c_medi"></span></div>
+    <div class="row big green"><span class="lbl">Take-home pay</span><span class="val" id="c_takehome"></span></div>
+    <div class="row"><span class="lbl">Paid days off</span><span class="val red">0 days</span></div>
+    <div class="row"><span class="lbl">Unpaid leave cost (if taking 4 weeks)</span><span class="val red" id="c_leavecost"></span></div>
+    <div class="row big"><span class="lbl">Effective daily rate</span><span class="val cont-val" id="c_effrate"></span></div>
+  </div>
+
+  <div class="card">
+    <h2>True Comparison</h2>
+    <div class="row"><span class="lbl">Permanent total value (inc super + leave)</span><span class="val perm-val" id="t_perm"></span></div>
+    <div class="row"><span class="lbl">Contract total value (inc own super)</span><span class="val cont-val" id="t_cont"></span></div>
+    <div class="bar-compare">
+      <div class="bar-perm" id="bar_perm"></div>
+      <div class="bar-cont" id="bar_cont"></div>
+    </div>
+    <div class="bar-labels"><span class="perm-val">Permanent</span><span class="cont-val">Contract</span></div>
+    <div class="row big"><span class="lbl">Difference</span><span class="val" id="t_diff"></span></div>
+    <div class="row"><span class="lbl">Contract rate needed to match permanent</span><span class="val" id="t_breakeven"></span></div>
+    <div class="note">Rule of thumb: contractors should charge 30-50% more than the equivalent salary to truly break even after accounting for no leave, own super, insurance, and business costs.</div>
+  </div>
+
+  <div class="note" style="margin-bottom:16px">
+    Estimate only. Uses 2025-26 ATO tax rates. Does not include salary sacrifice, HECS, MLS, or other offsets. Contractor deductions are simplified. Consult your accountant.
+  </div>
+</div>
+
+<footer>Australian Tax Rates 2025-26. Not financial advice.</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const fmt = v => "$" + Math.round(v).toLocaleString("en-AU");
+
+function calcTax(income) {
+  let tax = 0;
+  if (income <= 18200) tax = 0;
+  else if (income <= 45000) tax = (income - 18200) * 0.16;
+  else if (income <= 135000) tax = 4288 + (income - 45000) * 0.30;
+  else if (income <= 190000) tax = 31288 + (income - 135000) * 0.37;
+  else tax = 51638 + (income - 190000) * 0.45;
+  // LITO
+  let lito = 0;
+  if (income <= 37500) lito = 700;
+  else if (income <= 45000) lito = 700 - (income - 37500) * 0.05;
+  else if (income <= 66667) lito = 325 - (income - 45000) * 0.015;
+  return Math.max(0, tax - Math.max(0, lito));
+}
+
+function calcMedi(income) {
+  if (income > 34028) return income * 0.02;
+  if (income > 27222) return (income - 27222) * 0.10;
+  return 0;
+}
+
+function calc() {
+  // PERMANENT
+  const pSal = +$("p_salary").value || 0;
+  const pSuperRate = (+$("p_super").value || 0) / 100;
+  const pSuper = pSal * pSuperRate;
+  const pPackage = pSal + pSuper;
+  const pTax = calcTax(pSal);
+  const pMedi = calcMedi(pSal);
+  const pNet = pSal - pTax - pMedi;
+  const pDailyGross = pSal / 260;
+  const pAL = pDailyGross * 20;
+  const pSL = pDailyGross * 10;
+  const pPH = pDailyGross * 11;
+  const pDaysOff = 41;
+  const pWorkDays = 260 - pDaysOff; // ~219
+  const pEffRate = pNet / pWorkDays;
+  const pTotalValue = pNet + pSuper + pAL + pSL + pPH; // total value inc leave + super
+
+  // CONTRACT
+  const cRate = +$("c_rate").value || 0;
+  const cDays = +$("c_days").value || 0;
+  const cGstReg = +$("c_gst").value;
+  const cSuperRate = (+$("c_super").value || 0) / 100;
+  const cIns = +$("c_insurance").value || 0;
+  const cAcc = +$("c_accountant").value || 0;
+
+  const cGross = cRate * cDays;
+  const cGstAmt = cGstReg ? cGross * 0.1 : 0;
+  const cInvoiced = cGross + cGstAmt;
+  const cSuper = cGross * cSuperRate;
+  const cDeductions = cSuper + cIns + cAcc;
+  const cTaxable = cGross - cIns - cAcc; // super is concessional (pre-tax) but taxed at 15% in fund
+  const cTax = calcTax(cTaxable);
+  const cMedi = calcMedi(cTaxable);
+  const cNet = cTaxable - cTax - cMedi - cSuper; // super comes out of their pocket
+  const cLeaveCost = cRate * 20; // 4 weeks unpaid if they take leave
+  const cEffRate = cNet / cDays;
+  const cTotalValue = cNet + cSuper;
+
+  // DISPLAY — Permanent
+  $("p_base").textContent = fmt(pSal);
+  $("p_superAmt").textContent = fmt(pSuper);
+  $("p_package").textContent = fmt(pPackage);
+  $("p_tax").textContent = "-" + fmt(pTax);
+  $("p_medi").textContent = "-" + fmt(pMedi);
+  $("p_takehome").textContent = fmt(pNet);
+  $("p_al").textContent = fmt(pAL) + " value";
+  $("p_sl").textContent = fmt(pSL) + " value";
+  $("p_ph").textContent = fmt(pPH) + " value";
+  $("p_daysoff").textContent = pDaysOff + " days";
+  $("p_effrate").textContent = fmt(pEffRate) + "/day";
+
+  // DISPLAY — Contract
+  $("c_gross").textContent = fmt(cGross);
+  $("c_gstAmt").textContent = cGstReg ? fmt(cGstAmt) + " (pass-through)" : "N/A";
+  $("c_invoiced").textContent = fmt(cInvoiced);
+  $("c_superAmt").textContent = "-" + fmt(cSuper);
+  $("c_insAmt").textContent = "-" + fmt(cIns);
+  $("c_accAmt").textContent = "-" + fmt(cAcc);
+  $("c_taxable").textContent = fmt(cTaxable);
+  $("c_tax").textContent = "-" + fmt(cTax);
+  $("c_medi").textContent = "-" + fmt(cMedi);
+  $("c_takehome").textContent = fmt(cNet);
+  $("c_leavecost").textContent = "-" + fmt(cLeaveCost);
+  $("c_effrate").textContent = fmt(cEffRate) + "/day";
+
+  // VS cards
+  $("v_perm").textContent = fmt(pNet);
+  $("v_perm_fn").textContent = fmt(pNet / 26) + "/fortnight";
+  $("v_cont").textContent = fmt(cNet);
+  $("v_cont_fn").textContent = fmt(cNet / 26) + "/fortnight";
+
+  // Winner
+  const diff = cTotalValue - pTotalValue;
+  if (diff > 500) {
+    $("winner_text").textContent = "Contract wins";
+    $("winner_diff").textContent = fmt(Math.abs(diff)) + "/year more total value";
+    $("winner_box").style.background = "#92400E";
+  } else if (diff < -500) {
+    $("winner_text").textContent = "Permanent wins";
+    $("winner_diff").textContent = fmt(Math.abs(diff)) + "/year more total value";
+    $("winner_box").style.background = "var(--perm)";
+  } else {
+    $("winner_text").textContent = "Roughly equal";
+    $("winner_diff").textContent = "Within $500 — consider lifestyle factors";
+    $("winner_box").style.background = "var(--navy)";
+  }
+
+  // True comparison
+  $("t_perm").textContent = fmt(pTotalValue);
+  $("t_cont").textContent = fmt(cTotalValue);
+  $("t_diff").textContent = (diff >= 0 ? "Contract +" : "Permanent +") + fmt(Math.abs(diff));
+  $("t_diff").className = "val " + (diff >= 0 ? "cont-val" : "perm-val");
+  const total = pTotalValue + cTotalValue;
+  $("bar_perm").style.width = (total > 0 ? pTotalValue / total * 100 : 50) + "%";
+  $("bar_cont").style.width = (total > 0 ? cTotalValue / total * 100 : 50) + "%";
+
+  // Break-even rate: what daily rate makes contract = permanent total value
+  // pTotalValue = cNet + cSuper where cNet = (rate*days - ins - acc) - tax - medi - super
+  // Simplified: iterate to find rate
+  let lo = 100, hi = 5000;
+  for (let i = 0; i < 50; i++) {
+    const mid = (lo + hi) / 2;
+    const g = mid * cDays;
+    const txbl = g - cIns - cAcc;
+    const s = g * cSuperRate;
+    const t = calcTax(txbl) + calcMedi(txbl);
+    const n = txbl - t - s;
+    const tv = n + s;
+    if (tv < pTotalValue) lo = mid; else hi = mid;
+  }
+  $("t_breakeven").textContent = fmt((lo + hi) / 2) + "/day";
+}
+
+document.querySelectorAll("input, select").forEach(el => el.addEventListener("input", calc));
+calc();
+</script>
+</body>
+</html>
